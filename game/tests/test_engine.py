@@ -306,8 +306,36 @@ class GameEngineTest(SimpleTestCase):
         with self.assertRaises(ValueError):
             game.pass_turn()
 
-
     def test_blocked_game_winner_has_lowest_remaining_pips(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        game.players[0].hand = [Tile(6, 6)]  # 12
+        game.players[1].hand = [Tile(6, 5)]  # 11
+        game.players[2].hand = [Tile(6, 4)]  # 10
+        game.players[3].hand = [Tile(3, 3)]  # 6
+
+        for _ in range(4):
+            game.pass_turn()
+
+        self.assertEqual(
+            [player.name for player in game.blocked_winners],
+            ["Fadil"]
+        )
+
+
+    def test_blocked_winner_is_none_before_blocked(self):
+        game = GameEngine(self.player_names)
+        game.start()
+
+        self.assertEqual(game.blocked_winners, [])
+
+    
+    def test_engine_returns_blocked_winner(self):
         from game.domino.tiles import Tile
 
         game = GameEngine(self.player_names)
@@ -323,13 +351,33 @@ class GameEngineTest(SimpleTestCase):
         for _ in range(4):
             game.pass_turn()
 
-        self.assertTrue(game.is_blocked)
-        self.assertEqual(game.blocked_winner.name, "Fadil")
+        self.assertEqual(
+            [player.name for player in game.blocked_winners],
+            ["Fadil"]
+        )
+        
+    def test_engine_returns_multiple_blocked_winners_on_tie(self):
+        from game.domino.tiles import Tile
 
-    def test_blocked_winner_is_none_before_blocked(self):
         game = GameEngine(self.player_names)
         game.start()
 
-        self.assertIsNone(game.blocked_winner)
+        game.board.play(Tile(1, 2), "right")
+
+        game.players[0].hand = [Tile(5, 5)]  # 10
+        game.players[1].hand = [Tile(4, 6)]  # 10
+        game.players[2].hand = [Tile(6, 6)]  # 12
+        game.players[3].hand = [Tile(5, 6)]  # 11
+
+        for _ in range(4):
+            game.pass_turn()
+
+        self.assertEqual(
+            [player.name for player in game.blocked_winners],
+            ["Erlang", "Rama"]
+        )
+
+
+
 
 

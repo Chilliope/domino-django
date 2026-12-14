@@ -1,18 +1,16 @@
 from game.domino.board import Board
 from game.domino.deck import create_deck, shuffle_deck, deal_tiles
 from game.domino.player import Player
+from game.domino.scoring import determine_blocked_winner
 
 
 class GameEngine:
     @property
-    def blocked_winner(self):
+    def blocked_winners(self):
         if not self.is_blocked:
-            return None
+            return []
 
-        return min(
-            self.players,
-            key=lambda player: player.remaining_pips
-        )
+        return determine_blocked_winner(self.players)
 
     def __init__(self, player_names):     
         if len(player_names) != 4:
