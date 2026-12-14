@@ -1,0 +1,526 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10131b;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.game-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px 35px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #292e3a;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    background: #16a36a;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 12px 17px;
+    border-radius: 10px;
+}
+
+.brand h1 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.brand h1 span {
+    color: #20c786;
+}
+
+.brand small {
+    color: #7f899a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-status,
+.round {
+    padding: 9px 13px;
+    border-radius: 7px;
+    background: #1c2230;
+    font-size: 11px;
+    color: #aab5c5;
+}
+
+.game-status i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #21c987;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.restart-btn {
+    background: #222938;
+    color: white;
+    border: 1px solid #343e50;
+    border-radius: 8px;
+    padding: 11px 17px;
+}
+
+/* MAIN */
+
+.game-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 25px;
+}
+
+.cpu-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #191f2b;
+    border: 1px solid #293344;
+    border-radius: 12px;
+    padding: 17px 22px;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.player-info h3 {
+    font-size: 14px;
+}
+
+.player-info p {
+    font-size: 11px;
+    color: #8490a2;
+    margin-top: 5px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.cpu-avatar {
+    background: #39445a;
+    color: #c5d1e4;
+}
+
+.user-avatar {
+    background: #116b4d;
+    color: #8fffd0;
+}
+
+.cpu-cards {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 7px;
+}
+
+.card-back {
+    width: 30px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #4b6175;
+    border-radius: 5px;
+    background: #263d4b;
+    color: #51d9a5;
+}
+
+.card-count {
+    color: #93a0b3;
+    font-size: 11px;
+}
+
+/* BOARD */
+
+.board-section {
+    background: #171e29;
+    border: 1px solid #293344;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.board-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.board-header h2 {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.board-header p {
+    font-size: 11px;
+    color: #8793a5;
+    margin-top: 5px;
+}
+
+.turn-indicator {
+    background: #123c31;
+    color: #55e7ae;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.board {
+    min-height: 260px;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    background:
+        radial-gradient(ellipse, #166b4d 0%, #10543e 60%, #103d31 100%);
+    border: 7px solid #293c37;
+    box-shadow: inset 0 0 35px #082d21;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.board-placeholder {
+    text-align: center;
+    color: #b0d7c4;
+}
+
+.placeholder-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.board-placeholder h3 {
+    font-size: 16px;
+}
+
+.board-placeholder p {
+    font-size: 12px;
+    margin-top: 7px;
+    opacity: .7;
+}
+
+.board-tile {
+    width: 65px;
+    height: 34px;
+    display: flex;
+    background: #f4f0df;
+    color: #171a20;
+    border-radius: 5px;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: bold;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.board-tile span + span {
+    border-left: 1px solid #777;
+    padding-left: 10px;
+}
+
+.board-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    color: #8d9bae;
+    font-size: 11px;
+}
+
+.board-ends b {
+    color: #54dca6;
+}
+
+/* PLAYER HAND */
+
+.player-area {
+    background: #191f2b;
+    border: 1px solid #293344;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.player-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hand-count {
+    font-size: 11px;
+    color: #52dba5;
+}
+
+.hand-title {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 15px;
+    gap: 10px;
+}
+
+.hand-title h3 {
+    font-size: 14px;
+}
+
+.hand-title span {
+    font-size: 11px;
+    color: #8490a2;
+}
+
+.hand-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.domino-card {
+    width: 65px;
+    height: 105px;
+    background: #f3f0e5;
+    color: #151922;
+    border: 3px solid #d6d1c0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 25px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.domino-card span + span {
+    width: 100%;
+    border-top: 2px solid #a6a18f;
+    padding-top: 5px;
+}
+
+.domino-card:hover {
+    transform: translateY(-8px);
+}
+
+.domino-card.selected {
+    transform: translateY(-12px);
+    border-color: #22d995;
+    box-shadow: 0 0 15px #22d99566;
+}
+
+/* ACTIONS */
+
+.action-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.side-selection,
+.game-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.side-selection > span {
+    color: #8290a3;
+    font-size: 10px;
+}
+
+.side-btn,
+.pass-btn,
+.play-btn {
+    padding: 12px 17px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.side-btn {
+    background: #242d3d;
+    color: #aab5c5;
+    border: 1px solid #374255;
+}
+
+.side-btn.active {
+    background: #164e3b;
+    border-color: #20bb80;
+    color: #72efbd;
+}
+
+.pass-btn {
+    background: #303849;
+    color: #d4dbea;
+    border: 1px solid #414c60;
+}
+
+.play-btn {
+    background: #16a36a;
+    color: white;
+    border: none;
+}
+
+.play-btn:hover {
+    background: #0e8757;
+}
+
+.selection-message {
+    margin-top: 17px;
+    font-size: 11px;
+    color: #8290a3;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #293344;
+    padding-top: 20px;
+    margin-top: 30px;
+    color: #667386;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .game-info {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cpu-area {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .player-info {
+        min-width: 110px;
+    }
+
+    .cpu-cards {
+        gap: 3px;
+    }
+
+    .card-back {
+        width: 19px;
+        height: 33px;
+        font-size: 10px;
+    }
+
+    .board-section,
+    .player-area {
+        padding: 15px;
+    }
+
+    .board {
+        min-height: 210px;
+        padding: 12px;
+    }
+
+    .board-tile {
+        width: 53px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .domino-card {
+        width: 55px;
+        height: 85px;
+        font-size: 21px;
+    }
+
+    .hand-cards {
+        gap: 8px;
+    }
+
+    .action-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .side-selection,
+    .game-actions {
+        justify-content: space-between;
+    }
+
+    .game-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .restart-btn {
+        padding: 9px;
+    }
+
+    .domino-card {
+        width: 45px;
+        height: 75px;
+        font-size: 18px;
+    }
+
+    .hand-cards {
+        gap: 6px;
+    }
+}

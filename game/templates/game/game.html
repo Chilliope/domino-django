@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domino Arena</title>
+    <link rel="stylesheet" href="{% static 'game/css/style.css' %}">
+</head>
+<body>
+
+<div class="game-container">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h1>DOMINO <span>ARENA</span></h1>
+                <small>CLASSIC DOMINO GAME</small>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <span class="game-status"><i></i> GAME IN PROGRESS</span>
+            <span class="round">ROUND 01</span>
+        </div>
+
+        <button class="restart-btn" id="restartBtn">
+            ↻ Restart
+        </button>
+    </header>
+
+    <main class="game-layout">
+
+        <!-- CPU AREA -->
+        <section class="cpu-area">
+            <div class="player-info">
+                <div class="avatar cpu-avatar">CPU</div>
+                <div>
+                    <h3>Computer</h3>
+                    <p>Opponent</p>
+                </div>
+            </div>
+
+            <div class="cpu-cards">
+                {% for i in "1234567" %}
+                    <div class="card-back">
+                        <span>◆</span>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="card-count">7 CARDS</div>
+        </section>
+
+        <!-- GAME BOARD -->
+        <section class="board-section">
+            <div class="board-header">
+                <div>
+                    <h2>GAME TABLE</h2>
+                    <p>Place your domino tiles</p>
+                </div>
+                <span class="turn-indicator">YOUR TURN</span>
+            </div>
+
+            <div class="board" id="gameBoard">
+                <div class="board-placeholder">
+                    <div class="placeholder-icon">◆</div>
+                    <h3>Domino Table</h3>
+                    <p>Game board is ready</p>
+                </div>
+            </div>
+
+            <div class="board-ends">
+                <span>LEFT END: <b id="leftEnd">-</b></span>
+                <span>RIGHT END: <b id="rightEnd">-</b></span>
+            </div>
+        </section>
+
+        <!-- PLAYER AREA -->
+        <section class="player-area">
+            <div class="player-heading">
+                <div class="player-info">
+                    <div class="avatar user-avatar">YOU</div>
+                    <div>
+                        <h3>You</h3>
+                        <p>Player 1</p>
+                    </div>
+                </div>
+
+                <span class="hand-count">YOUR HAND · 7</span>
+            </div>
+
+            <div class="hand-section">
+                <div class="hand-title">
+                    <h3>Your Domino Tiles</h3>
+                    <span>Select a tile to play</span>
+                </div>
+
+                <div class="hand-cards" id="playerHand">
+                    <button class="domino-card" data-left="6" data-right="6">
+                        <span>6</span><span>6</span>
+                    </button>
+                    <button class="domino-card" data-left="6" data-right="4">
+                        <span>6</span><span>4</span>
+                    </button>
+                    <button class="domino-card" data-left="5" data-right="3">
+                        <span>5</span><span>3</span>
+                    </button>
+                    <button class="domino-card" data-left="4" data-right="2">
+                        <span>4</span><span>2</span>
+                    </button>
+                    <button class="domino-card" data-left="3" data-right="1">
+                        <span>3</span><span>1</span>
+                    </button>
+                    <button class="domino-card" data-left="2" data-right="0">
+                        <span>2</span><span>0</span>
+                    </button>
+                    <button class="domino-card" data-left="1" data-right="0">
+                        <span>1</span><span>0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <div class="side-selection">
+                    <span>PLAY TO:</span>
+                    <button class="side-btn active" data-side="left">← LEFT</button>
+                    <button class="side-btn" data-side="right">RIGHT →</button>
+                </div>
+
+                <div class="game-actions">
+                    <button class="pass-btn" id="passBtn">PASS TURN</button>
+                    <button class="play-btn" id="playBtn">PLAY TILE →</button>
+                </div>
+            </div>
+
+            <p class="selection-message" id="selectionMessage">
+                Select a domino tile to begin.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>DOMINO ARENA</span>
+        <span>© 2026 · GAME INTERFACE</span>
+    </footer>
+
+</div>
+
+<script src="{% static 'game/js/game.js' %}"></script>
+</body>
+</html>
