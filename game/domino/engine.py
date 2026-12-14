@@ -16,6 +16,7 @@ class GameEngine:
         self.board = Board()
         self.current_player_index = 0
         self.started = False
+        self.winner = None
 
     @property
     def current_player(self):
@@ -42,3 +43,30 @@ class GameEngine:
         ) % len(self.players)
 
         return self.current_player
+
+
+    def play_tile(self, tile, side):
+        if not self.started:
+            raise ValueError("Permainan belum dimulai")
+
+        if self.winner is not None:
+            raise ValueError("Permainan sudah selesai")
+
+        player = self.current_player
+
+        if tile not in player.hand:
+            raise ValueError("Kartu tidak dimiliki pemain")
+
+        if not self.board.can_play(tile, side):
+            raise ValueError("Kartu tidak cocok dengan board")
+
+        self.board.play(tile, side)
+        player.remove_tile(tile)
+
+        if not player.hand:
+            self.winner = player
+            return True
+
+        self.next_turn()
+
+        return True
