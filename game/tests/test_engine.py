@@ -114,8 +114,19 @@ class GameEngineTest(SimpleTestCase):
         game = GameEngine(self.player_names)
         game.start()
 
+        player = game.current_player
+
+        # Pastikan tangan pemain tidak memiliki Tile(0, 0).
+        player.hand = [Tile(1, 2)]
+
         with self.assertRaises(ValueError):
             game.play_tile(Tile(0, 0), "right")
+
+        # Pastikan kondisi permainan tidak berubah.
+        self.assertEqual(player.hand, [Tile(1, 2)])
+        self.assertTrue(game.board.is_empty)
+        self.assertEqual(game.current_player_index, 0)
+
 
     def test_player_cannot_play_invalid_tile(self):
         from game.domino.tiles import Tile
@@ -188,5 +199,137 @@ class GameEngineTest(SimpleTestCase):
 
         with self.assertRaises(ValueError):
             game.play_tile(Tile(2, 5), "right")
+
+
+    def test_player_cannot_pass_if_they_can_play(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        player = game.current_player
+        player.hand = [Tile(2, 5)]
+        game.board.play(Tile(2, 3), "right")
+
+        with self.assertRaises(ValueError):
+            game.pass_turn()
+
+    def test_player_can_pass_if_no_valid_tile(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        player = game.current_player
+        player.hand = [Tile(5, 6)]
+        game.board.play(Tile(1, 2), "right")
+
+        game.pass_turn()
+
+        self.assertEqual(game.consecutive_passes, 1)
+        self.assertEqual(game.current_player.name, "Rama")
+
+    def test_pass_counter_increases(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        for player in game.players:
+            player.hand = [Tile(5, 6)]
+
+        game.pass_turn()
+        game.pass_turn()
+
+        self.assertEqual(game.consecutive_passes, 2)
+
+    def test_four_consecutive_passes_block_game(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        for player in game.players:
+            player.hand = [Tile(5, 6)]
+
+        for _ in range(4):
+            game.pass_turn()
+
+        self.assertTrue(game.is_blocked)
+        self.assertEqual(game.consecutive_passes, 4)
+
+    def test_playing_tile_resets_pass_counter(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        for player in game.players:
+            player.hand = [Tile(5, 6)]
+
+        game.consecutive_passes = 2
+
+        player = game.current_player
+        playable_tile = Tile(2, 4)
+        player.hand = [playable_tile]
+
+        game.play_tile(playable_tile, "right")
+
+        self.assertEqual(game.consecutive_passes, 0)
+
+    def test_cannot_pass_before_game_starts(self):
+        game = GameEngine(self.player_names)
+
+        with self.assertRaises(ValueError):
+            game.pass_turn()
+
+    def test_cannot_pass_after_game_is_blocked(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        for player in game.players:
+            player.hand = [Tile(5, 6)]
+
+        for _ in range(4):
+            game.pass_turn()
+
+        with self.assertRaises(ValueError):
+            game.pass_turn()
+
+
+    def test_blocked_game_winner_has_lowest_remaining_pips(self):
+        from game.domino.tiles import Tile
+
+        game = GameEngine(self.player_names)
+        game.start()
+
+        game.board.play(Tile(1, 2), "right")
+
+        game.players[0].hand = [Tile(5, 6)]
+        game.players[1].hand = [Tile(5, 5)]
+        game.players[2].hand = [Tile(5, 4)]
+        game.players[3].hand = [Tile(5, 3)]
+
+        for _ in range(4):
+            game.pass_turn()
+
+        self.assertTrue(game.is_blocked)
+        self.assertEqual(game.blocked_winner.name, "Fadil")
+
+    def test_blocked_winner_is_none_before_blocked(self):
+        game = GameEngine(self.player_names)
+        game.start()
+
+        self.assertIsNone(game.blocked_winner)
 
 

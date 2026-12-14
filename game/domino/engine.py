@@ -4,7 +4,17 @@ from game.domino.player import Player
 
 
 class GameEngine:
-    def __init__(self, player_names):
+    @property
+    def blocked_winner(self):
+        if not self.is_blocked:
+            return None
+
+        return min(
+            self.players,
+            key=lambda player: player.remaining_pips
+        )
+
+    def __init__(self, player_names):     
         if len(player_names) != 4:
             raise ValueError("Permainan harus memiliki tepat 4 pemain")
 
@@ -17,6 +27,8 @@ class GameEngine:
         self.current_player_index = 0
         self.started = False
         self.winner = None
+        self.consecutive_passes = 0
+        self.is_blocked = False
 
     @property
     def current_player(self):
@@ -44,12 +56,11 @@ class GameEngine:
 
         return self.current_player
 
-
     def play_tile(self, tile, side):
         if not self.started:
             raise ValueError("Permainan belum dimulai")
 
-        if self.winner is not None:
+        if self.winner is not None or self.is_blocked:
             raise ValueError("Permainan sudah selesai")
 
         player = self.current_player
@@ -63,6 +74,8 @@ class GameEngine:
         self.board.play(tile, side)
         player.remove_tile(tile)
 
+        self.consecutive_passes = 0
+
         if not player.hand:
             self.winner = player
             return True
@@ -70,3 +83,37 @@ class GameEngine:
         self.next_turn()
 
         return True
+
+    def can_player_play(self, player=None):
+        if player is None:
+            player = self.current_player
+
+        if self.board.is_empty:
+            return len(player.hand) > 0
+
+        return any(
+            self.board.can_play(tile, "left")
+            or self.board.can_play(tile, "right")
+            for tile in player.hand
+        )
+
+
+    def pass_turn(self):
+        if not self.started:
+            raise ValueError("Permainan belum dimulai")
+
+        if self.winner is not None or self.is_blocked:
+            raise ValueError("Permainan sudah selesai")
+
+        if self.can_player_play():
+            raise ValueError("Pemain masih memiliki kartu yang bisa dimainkan")
+
+        self.consecutive_passes += 1
+
+        if self.consecutive_passes >= len(self.players):
+            self.is_blocked = True
+            return True
+
+        self.next_turn()
+        return True
+
